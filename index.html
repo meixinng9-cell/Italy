@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>探索意大利 ITALY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Serif SC', serif;
+      background: linear-gradient(to right, #fdfcfb, #e2d1c3);
+      color: #333;
+      line-height: 1.8;
+      transition: opacity 1s ease;
+      opacity: 0;
+      scroll-behavior: smooth;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+
+    /* 导航栏 */
+    nav {
+      position: sticky;
+      top: 0;
+      background: #fbc2eb;
+      background: linear-gradient(to right, #fbc2eb 0%, #a6c1ee 100%);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 999;
+    }
+    nav ul {
+      display: flex;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      list-style: none;
+      justify-content: center;
+    }
+    nav ul li {
+      margin: 0 18px;
+    }
+    nav ul li a {
+      color: #222;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1em;
+      padding: 6px 8px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #b22222;
+      color: #fff;
+    }
+
+    header {
+      background: linear-gradient(to right, #fbc2eb 0%, #a6c1ee 100%);
+      padding: 80px 20px 60px;
+      text-align: center;
+      color: #222;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 3.5em;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      font-size: 1.3em;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 60px auto;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.8s ease, transform 0.8s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+    }
+
+    .section-img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      filter: brightness(95%);
+      display: block;
+    }
+
+    .section-content {
+      padding: 40px;
+    }
+
+    .section-content h2 {
+      color: #b22222;
+      border-left: 6px solid #b22222;
+      padding-left: 16px;
+      margin-bottom: 24px;
+      font-size: 1.8em;
+    }
+
+    .section-content p {
+      font-size: 1.1em;
+      margin-bottom: 18px;
+      text-align: justify;
+      line-height: 1.9;
+      color: #444;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #888;
+      font-size: 0.9em;
+      border-top: 1px solid #ddd;
+      background-color: #f9f9f9;
+      margin-top: 60px;
+    }
+
+    /* 返回顶部按钮 */
+    #backToTop {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      width: 48px;
+      height: 48px;
+      background: #b22222;
+      color: #fff;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font-size: 26px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(178, 34, 34, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+    }
+    #backToTop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #backToTop:hover {
+      background: #801616;
+      box-shadow: 0 6px 18px rgba(128, 22, 22, 0.8);
+      transform: scale(1.1);
+      transition: all 0.2s ease;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2em;
+      }
+
+      header p {
+        font-size: 1em;
+        padding: 0 10px;
+      }
+
+      .section-content {
+        padding: 25px;
+      }
+
+      .section-content h2 {
+        font-size: 1.4em;
+      }
+
+      .section-content p {
+        font-size: 1em;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+      }
+
+      nav ul li {
+        margin: 6px 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .section-img {
+        height: 200px;
+      }
+
+      .section-content {
+        padding: 20px;
+      }
+
+      #backToTop {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+        bottom: 25px;
+        right: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav>
+    <ul>
+      <li><a href="#geography" class="nav-link active">地理概况</a></li>
+      <li><a href="#history" class="nav-link">历史背景</a></li>
+      <li><a href="#culture" class="nav-link">文化特色</a></li>
+      <li><a href="#attractions" class="nav-link">著名景点</a></li>
+      <li><a href="#food" class="nav-link">地道美食</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>探索意大利 🇮🇹</h1>
+    <p>文艺复兴的摇篮，美食与艺术的天堂</p>
+  </header>
+
+  <!-- 地理概况 -->
+  <section id="geography">
+    <img src="意大利地形图.jpg" class="section-img" alt="意大利地形图">
+    <div class="section-content">
+      <h2>一、地理概况</h2>
+      <p>意大利位于南欧，国土呈长靴状，三面环海，地中海环绕其境。北部与法国、瑞士、奥地利和斯洛文尼亚接壤，是连接中欧与南欧的重要通道。意大利拥有多样的地形，从阿尔卑斯山脉的冰川到南部的火山群，地貌变化丰富。</p>
+      <p>亚平宁山脉贯穿意大利全境，是国家的“脊梁”。意大利的湖泊和海岸线为其增添了无限魅力，如科莫湖、加尔达湖和阿马尔菲海岸等，都是著名的旅游胜地。其地理优势使其自古以来就是交通、贸易和文化交流的枢纽。</p>
+    </div>
+  </section>
+
+  <!-- 历史背景 -->
+  <section id="history">
+    <img src="罗马斗兽场.jpg" class="section-img" alt="罗马斗兽场">
+    <div class="section-content">
+      <h2>二、历史背景</h2>
+      <p>意大利是世界文明的重要发源地之一。古罗马帝国的兴起和扩张，使其在古代成为欧洲最强大的国家之一。罗马法、建筑、军事制度等对西方社会产生了深远影响。帝国的辉煌至今仍可在各地遗迹中窥见。</p>
+      <p>进入中世纪，意大利成为城市国家林立的地区，经济文化高度繁荣，出现了如威尼斯、佛罗伦萨、米兰等独立政体。15世纪起，意大利掀起了文艺复兴运动，这是一场文化、艺术和思想的革命，诞生了达·芬奇、拉斐尔、米开朗基罗等不朽大师。</p>
+      <p>19世纪中期，意大利民族主义兴起，经历了多次战争与政治合并，终于在1871年实现统一，建立现代意大利王国。二战后，意大利成为共和国，并迅速走向现代化。</p>
+    </div>
+  </section>
+
+  <!-- 文化特色 -->
+  <section id="culture">
+    <img src="威尼斯面具节.jpg" class="section-img" alt="威尼斯面具节">
+    <div class="section-content">
+      <h2>三、文化特色</h2>
+      <p>意大利文化兼容并蓄、古今辉映。它既有古典遗产如雕塑、绘画、建筑，也有现代时尚、设计与电影。文艺复兴时期的绘画、建筑至今仍被全球艺术馆珍藏，佛罗伦萨、罗马等城市几乎每一座建筑都是艺术品。</p>
+      <p>意大利人热爱生活，重视家庭，节日众多如复活节、圣诞节和狂欢节等。每年的威尼斯面具节更是闻名世界，色彩斑斓的面具和华丽服饰令游客流连忘返。此外，意大利也是歌剧的发源地，拥有众多世界级的剧院与表演者。</p>
+    </div>
+  </section>
+
+  <!-- 著名景点 -->
+<section id="attractions">
+  <img src="梵蒂冈圣彼得大教堂.jpg" class="section-img" alt="梵蒂冈圣彼得大教堂">
+  <div class="section-content">
+    <h2>四、著名景点</h2>
+    <p>意大利拥有55处世界文化遗产，是联合国教科文组织认证最多的国家之一。从北部的多洛米蒂山到南部的庞贝古城，处处散发着历史和文化的魅力。每个城市都是一本活的教科书。</p>
+    <p>不可错过的景点包括：罗马的斗兽场与古罗马遗址，梵蒂冈的圣彼得大教堂与西斯廷教堂壁画，威尼斯的运河与圣马可广场，佛罗伦萨的乌菲兹美术馆，以及比萨斜塔、米兰大教堂等。</p>
+    <p>此外，意大利的自然风光也令人惊叹，如五渔村的彩色海岸线、阿尔卑斯山区的滑雪胜地、撒丁岛的原生态海滩等，满足不同游客的旅游偏好。</p>
+  </div>
+</section>
+
+<!-- 第五部分 地道美食 -->
+<section id="food">
+  <img src="意大利披萨.jpg" class="section-img" alt="意大利披萨">
+  <div class="section-content">
+    <h2>五、地道美食</h2>
+    <p>意大利美食以食材新鲜、风味地道而闻名。每个地区都有其独特的料理风格和特色菜肴。那不勒斯是披萨的发源地，正宗玛格丽塔披萨口感酥脆、番茄与芝士香味扑鼻；而意大利面（Pasta）更是变化多端，从宽面、细面到通心粉，不同酱料呈现千种风味。</p>
+    <p>甜品方面，提拉米苏以其浓郁的咖啡与奶酪风味深受欢迎；Gelato（意式冰淇淋）口感绵密，比普通冰淇淋更柔滑。浓缩咖啡（Espresso）则是每个意大利人日常不可或缺的一部分。</p>
+    <p>意大利人注重用餐氛围，习惯慢食文化，重视每一道菜的顺序与节奏。午后小憩，户外咖啡馆，阳光洒在石板街上，这是属于意大利独有的生活味道。</p>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 探索意大利 | 本网页内容由 HTML 制作，图文仅供学习展示使用
+</footer>
+
+<!-- 返回顶部按钮 -->
+<button id="backToTop" title="返回顶部" aria-label="返回顶部">↑</button>
+
+<script>
+  // 页面淡入
+  window.addEventListener('load', () => {
+    document.body.classList.add('loaded');
+  });
+
+  // section 进入视口显示动画
+  document.addEventListener("DOMContentLoaded", () => {
+    const sections = document.querySelectorAll('section');
+    const options = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, options);
+    sections.forEach(section => observer.observe(section));
+  });
+
+  // 返回顶部按钮显示控制
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 300) {
+      backToTop.classList.add('show');
+    } else {
+      backToTop.classList.remove('show');
+    }
+  });
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 导航高亮同步
+  const navLinks = document.querySelectorAll('nav ul li a');
+  const sections = document.querySelectorAll('section');
+
+  window.addEventListener('scroll', () => {
+    let currentId = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 80; // 考虑header高度
+      if(window.scrollY >= sectionTop) {
+        currentId = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if(link.getAttribute('href').substring(1) === currentId) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // 点击导航平滑滚动
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').substring(1);
+      const targetSection = document.getElementById(targetId);
+      const offsetTop = targetSection.offsetTop - 70; // 顶部偏移，防遮挡
+      window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
+
